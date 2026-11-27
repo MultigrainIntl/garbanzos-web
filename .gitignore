@@ -1,0 +1,8 @@
+# Kept on GAJ's Mac only: raw GoDaddy pages contain full copies of third-party articles.
+capture/raw/
+capture/text/
+capture/embeds/
+capture/site.json
+.claude/
+.DS_Store
+__pycache__/

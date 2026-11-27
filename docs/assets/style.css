@@ -1,0 +1,105 @@
+/* Garbanzos.org — one stylesheet, no frameworks, no web fonts (fast). */
+:root{
+  --ink:#1f2a29; --muted:#5b6b69; --teal:#3f5f5d; --teal-d:#2c4644; --sand:#f6f1e7; --bean:#e8c98f; --bean-d:#a5814a;
+  --line:#e3dccd; --card:#fff; --radius:14px; --max:1120px;
+  --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--font);color:var(--ink);background:var(--sand);line-height:1.6;font-size:17px}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--teal)} a:hover{color:var(--teal-d)}
+h1,h2,h3{line-height:1.2;margin:0 0 .5em} h1{font-size:clamp(1.9rem,4.5vw,3rem);letter-spacing:-.02em}
+h2{font-size:clamp(1.35rem,2.6vw,1.8rem)} h3{font-size:1.1rem}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+.narrow{max-width:760px}
+.section{padding:40px 20px}
+.skip{position:absolute;left:-999px}.skip:focus{left:10px;top:10px;background:#fff;padding:8px;z-index:10}
+.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;color:var(--bean-d);font-weight:700;margin:0 0 .6em}
+.eyebrow a{color:inherit}
+.lead{font-size:1.15rem;color:var(--muted)}
+.note,.source{color:var(--muted);font-size:.92rem}
+
+/* header */
+.site-head{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.head-row{display:flex;align-items:center;justify-content:space-between;min-height:64px}
+.logo{font-weight:800;font-size:1.25rem;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:.5em}
+.logo b{color:var(--bean-d);font-weight:800}
+.logo-dot{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f4dfb4,var(--bean) 55%,var(--bean-d))}
+.menu-btn{font:inherit;font-weight:600;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 16px;cursor:pointer;color:var(--ink)}
+.nav{display:none;flex-direction:column;position:absolute;right:20px;top:60px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:8px;min-width:200px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.nav-open .nav{display:flex}
+.nav a{padding:10px 14px;text-decoration:none;color:var(--ink);border-radius:8px;font-weight:600}
+.nav a:hover,.nav a[aria-current=page]{background:var(--sand);color:var(--teal-d)}
+@media(min-width:860px){
+  .menu-btn{display:none}
+  .nav{display:flex;position:static;flex-direction:row;border:0;box-shadow:none;padding:0;min-width:0}
+  .nav a{padding:8px 12px}
+}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:.5em;padding:12px 20px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid transparent;font-size:1rem;cursor:pointer;font-family:inherit}
+.btn-primary{background:var(--teal);color:#fff}.btn-primary:hover{background:var(--teal-d);color:#fff}
+.btn-ghost{border-color:var(--teal);color:var(--teal);background:transparent}
+.tag{background:var(--bean);color:var(--ink);font-size:.7rem;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.06em}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+
+/* hero */
+.hero{background:linear-gradient(180deg,#fff, var(--sand));padding:28px 0 36px}
+.hero-grid{display:grid;gap:28px;align-items:center}
+.hero-img{border-radius:var(--radius);aspect-ratio:3/2;object-fit:cover;width:100%}
+@media(min-width:860px){.hero-grid{grid-template-columns:1.05fr 1fr}.hero{padding:56px 0}}
+
+/* band */
+.band{background:var(--teal);color:#fff}
+.why{display:grid;gap:24px;padding:36px 20px}
+.why p{margin:0;color:#dfe9e7}.why .big{font-size:1.4rem;font-weight:800;color:#fff;margin-bottom:6px}
+@media(min-width:760px){.why{grid-template-columns:repeat(3,1fr)}}
+
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.grid-3{display:grid;gap:18px}
+@media(min-width:640px){.grid-3{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:960px){.grid-3{grid-template-columns:repeat(3,1fr)}}
+.news-card h3 a{text-decoration:none;color:var(--ink)} .news-card h3 a:hover{color:var(--teal)}
+.news-card p{margin:0 0 .6em}.meta{font-size:.85rem;color:var(--muted)}
+.section-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:16px}
+.section-head h2{margin:0}
+.report-feature{display:grid;gap:22px;padding:0;overflow:hidden}
+.report-feature img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/2}
+.report-body{padding:0 22px 24px}
+@media(min-width:760px){.report-feature{grid-template-columns:1fr 1.2fr;align-items:center}.report-body{padding:28px 28px 28px 0}}
+.cta-card{text-align:center;margin-top:28px}.cta-card p{color:var(--muted)}
+
+/* types */
+.types{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:560px){.types{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:960px){.types{grid-template-columns:repeat(3,1fr)}}
+.type{margin:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.type img{aspect-ratio:3/2;object-fit:cover;width:100%}
+.type figcaption{padding:14px 16px;font-size:.95rem;color:var(--muted)}.type strong{color:var(--ink);display:block}
+
+/* article */
+.prose h2{margin-top:1.6em}.prose ul,.points{padding-left:1.2em}.prose li,.points li{margin:.35em 0}
+.prose img.wide{border-radius:var(--radius);margin:20px 0}
+.h-small{font-size:1rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-top:1.4em}
+hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.page-head{padding-bottom:0}
+
+/* form */
+.form{display:grid;gap:14px}
+.form label{display:grid;gap:6px;font-weight:600}
+.form input,.form textarea{font:inherit;padding:12px;border:1px solid #cfc6b3;border-radius:10px;background:#fff;width:100%}
+.form input:focus,.form textarea:focus{outline:3px solid var(--bean);border-color:var(--teal)}
+.form .btn{justify-self:start}
+.form-status{margin:0;font-weight:600;color:var(--teal-d)}
+.quiz{height:560px;padding:0;overflow:hidden}
+
+/* footer */
+.site-foot{background:var(--teal-d);color:#cfdcda;margin-top:40px;padding:36px 0 20px}
+.site-foot a{color:#fff}
+.foot-grid{display:grid;gap:20px}
+@media(min-width:760px){.foot-grid{grid-template-columns:2fr 1fr 1.3fr}}
+.foot-brand{font-weight:800;color:#fff;font-size:1.15rem;margin:0 0 .4em}
+.foot-h{font-weight:700;color:#fff;margin:0 0 .4em}
+.foot-small{font-size:.85rem;border-top:1px solid rgba(255,255,255,.15);padding-top:16px;margin-top:20px}
